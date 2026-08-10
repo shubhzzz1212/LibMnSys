@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>Edit User Profile</h2>
+        <p>Update credentials and personal info for <strong>{{ student.ID }}</strong></p>
+    </div>
+</div>
+
+<div class="responsive-card" style="margin: 0 auto;">
+    <div class="card">
+        <form method="POST">
+            <div class="grid-form">
+                <div class="form-group">
+                    <label>Student ID</label>
+                    <input type="text" value="{{ student.ID }}" disabled style="background: rgba(255,255,255,0.05); cursor: not-allowed;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" name="name" id="name" value="{{ student.NAME }}" required placeholder="Enter student name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Login Email (Username)</label>
+                <div style="position: relative;">
+                    <i data-lucide="mail" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 18px; color: var(--text-muted);"></i>
+                    <input type="text" name="email" id="email" value="{{ student.email }}" oninput="this.value = this.value.toLowerCase()" required placeholder="Enter login email" style="padding-left: 3rem;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Login Password</label>
+                <div style="position: relative;">
+                    <i data-lucide="lock" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 18px; color: var(--text-muted);"></i>
+                    <input type="password" name="password" id="password" value="{{ student.password }}" placeholder="Enter password" autocomplete="new-password" style="padding-left: 3rem; padding-right: 3rem;">
+                    <button type="button" onclick="togglePassword()" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center;">
+                        <i id="toggleIcon" data-lucide="eye" style="width: 18px;"></i>
+                    </button>
+                </div>
+                <small style="color: var(--text-muted); display: block; margin-top: 0.5rem;">Admin can view and update the current password.</small>
+            </div>
+
+            <script>
+                function togglePassword() {
+                    const passInput = document.getElementById('password');
+                    const icon = document.getElementById('toggleIcon');
+                    if (passInput.type === 'password') {
+                        passInput.type = 'text';
+                        icon.setAttribute('data-lucide', 'eye-off');
+                    } else {
+                        passInput.type = 'password';
+                        icon.setAttribute('data-lucide', 'eye');
+                    }
+                    lucide.createIcons();
+                }
+            </script>
+
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <a href="{{ url_for('students') }}" class="btn btn-secondary" style="flex: 1;">Cancel</a>
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

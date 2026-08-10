@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>User Profile</h2>
+        <p>Manage your account details and view your library identity.</p>
+    </div>
+</div>
+
+<div class="responsive-card" style="margin: 0 auto;">
+    <div class="card">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), #818cf8); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 2rem; font-weight: 700; box-shadow: 0 10px 20px -5px var(--primary-glow);">
+                {{ user.name[0] | upper }}
+            </div>
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem;">{{ user.name }}</h3>
+            <span class="badge {% if is_admin %}badge-danger{% else %}badge-success{% endif %}">{{ user.role }}</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+                <span style="color: var(--text-muted); font-weight: 500;">Username / Email</span>
+                <span style="font-weight: 600;">{{ user.username }}</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+                <span style="color: var(--text-muted); font-weight: 500;">Student ID</span>
+                <code class="badge badge-secondary" style="font-size: 0.9rem;">{{ user.student_id }}</code>
+            </div>
+
+            {% if not is_admin %}
+            <div class="alert" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2); padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                <div style="display: flex; gap: 0.75rem; align-items: center;">
+                    <i data-lucide="info" style="color: var(--primary); width: 20px;"></i>
+                    <p style="font-size: 0.875rem; color: var(--text-main);">Use your <strong>Student ID</strong> ({{ user.student_id }}) for quicker login and book issues.</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div style="margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <a href="{{ url_for('edit_student', id=user.student_id) }}" class="btn btn-primary" style="width: 100%;">
+                <i data-lucide="edit-3"></i> Edit Profile
+            </a>
+            <div style="display: flex; gap: 1rem; width: 100%;">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary" style="flex: 1;">
+                    <i data-lucide="arrow-left"></i> Back
+                </a>
+                <a href="{{ url_for('logout') }}" class="btn btn-danger" style="flex: 1;">
+                    <i data-lucide="log-out"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

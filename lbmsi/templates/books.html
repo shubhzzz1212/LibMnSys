@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Books Inventory</h2>
+    <p>Manage and track all library books here.</p>
+  </div>
+  {% if g.user_role == 'admin' %}
+  <div style="display: flex; gap: 1rem;">
+    <a href="{{ url_for('books_export') }}" class="btn btn-secondary">
+      <i data-lucide="download"></i> Export CSV
+    </a>
+    <a href="{{ url_for('add_book') }}" class="btn btn-primary">
+      <i data-lucide="plus"></i> Add New Book
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="card" style="padding: 1rem;">
+  <form action="{{ url_for('books') }}" method="GET" style="display: flex; gap: 0.75rem;">
+    <div style="flex: 1; position: relative;">
+      <i data-lucide="search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px;"></i>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search by ID, Title, Author, or Genre..." style="padding-left: 3rem;">
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if q %}
+    <a href="{{ url_for('books') }}" class="btn btn-secondary">Clear</a>
+    {% endif %}
+  </form>
+</div>
+
+<div class="card">
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title & Author</th>
+          <th>Genre</th>
+          <th>Copies</th>
+          <th>Location</th>
+          {% if g.user_role == 'admin' %}
+          <th style="text-align: right;">Actions</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><code class="badge badge-secondary">{{ r.ID }}</code></td>
+          <td>
+            <div style="font-weight: 600;">{{ r.TITLE }}</div>
+            <div style="font-size: 0.8125rem; color: var(--text-muted);">by {{ r.AUTHOR }}</div>
+          </td>
+          <td><span class="badge badge-success">{{ r.GENRE }}</span></td>
+          <td>
+            {% if g.user_role == 'admin' %}
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <form action="{{ url_for('update_book', bid=r.ID) }}" method="POST" style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="hidden" name="delta" value="1">
+                <button type="submit" name="action" value="remove" class="btn btn-secondary btn-tiny"><i data-lucide="minus" style="width: 12px;"></i></button>
+                <span style="min-width: 20px; text-align: center; font-weight: 600;">{{ r.COPIES }}</span>
+                <button type="submit" name="action" value="add" class="btn btn-secondary btn-tiny"><i data-lucide="plus" style="width: 12px;"></i></button>
+              </form>
+            </div>
+            {% else %}
+            <span style="font-weight: 600;">{{ r.COPIES }}</span>
+            {% endif %}
+          </td>
+          <td>{{ r.LOCATION }}</td>
+          {% if g.user_role == 'admin' %}
+          <td style="text-align: right;">
+            <form action="{{ url_for('delete_book', bid=r.ID) }}" method="POST" onsubmit="return confirm('Delete this book?')">
+              <button type="submit" class="btn btn-danger btn-small">
+                <i data-lucide="trash-2" style="width: 16px;"></i>
+              </button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="{% if g.user_role == 'admin' %}6{% else %}5{% endif %}" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+            <i data-lucide="search-x" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
+            <p>No books found matching your criteria.</p>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

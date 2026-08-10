@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>LBMS | Library Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="flashes">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+      <div class="flash {{ cat }}">
+        {% if cat == 'success' %}<i data-lucide="check-circle"></i>{% endif %}
+        {% if cat == 'danger' %}<i data-lucide="alert-circle"></i>{% endif %}
+        {% if cat == 'warning' %}<i data-lucide="alert-triangle"></i>{% endif %}
+        {{ msg }}
+      </div>
+      {% endfor %}
+    {% endif %}
+    {% endwith %}
+  </div>
+
+  {% if g.logged_in %}
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">L</div>
+        <h1>LBMS</h1>
+      </div>
+      
+      <nav class="nav-menu">
+        {% if g.user_role == 'admin' %}
+        <div class="nav-item">
+          <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        {% endif %}
+        
+        <div class="nav-item">
+          <a href="{{ url_for('books') }}" class="nav-link {% if 'books' in request.endpoint %}active{% endif %}">
+            <i data-lucide="book"></i>
+            <span>Books</span>
+          </a>
+        </div>
+        
+        {% if g.user_role == 'admin' %}
+        <div class="nav-item">
+          <a href="{{ url_for('students') }}" class="nav-link {% if 'students' in request.endpoint %}active{% endif %}">
+            <i data-lucide="users"></i>
+            <span>Students</span>
+          </a>
+        </div>
+        {% endif %}
+        
+        <div class="nav-item">
+          <a href="{{ url_for('issue') }}" class="nav-link {% if request.endpoint == 'issue' %}active{% endif %}">
+            <i data-lucide="arrow-up-right"></i>
+            <span>Issue Book</span>
+          </a>
+        </div>
+        
+        {% if g.user_role == 'admin' %}
+        <div class="nav-item">
+          <a href="{{ url_for('return_book') }}" class="nav-link {% if request.endpoint == 'return_book' %}active{% endif %}">
+            <i data-lucide="arrow-down-left"></i>
+            <span>Return Book</span>
+          </a>
+        </div>
+        {% endif %}
+        <div class="nav-item">
+          <a href="{{ url_for('activity') }}" class="nav-link {% if request.endpoint == 'activity' %}active{% endif %}">
+            <i data-lucide="{% if g.user_role == 'admin' %}activity{% else %}history{% endif %}"></i>
+            <span>{% if g.user_role == 'admin' %}Activity{% else %}My Issued Books{% endif %}</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="{{ url_for('logout') }}" class="btn-logout">
+          <i data-lucide="log-out"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% else %}
+    {% block auth_content %}{% endblock %}
+  {% endif %}
+
+  <script>
+    lucide.createIcons();
+    
+    // Auto-hide flashes after 5 seconds
+    setTimeout(() => {
+      const flashes = document.querySelector('.flashes');
+      if (flashes) {
+        flashes.style.transition = 'opacity 0.5s ease';
+        flashes.style.opacity = '0';
+        setTimeout(() => flashes.remove(), 500);
+      }
+    }, 5000);
+  </script>
+</body>
+
+</html>

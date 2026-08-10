@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    {% if g.user_role == 'admin' %}
+      <h2>Activity Log</h2>
+      <p>Monitor all issued books and tracking history.</p>
+    {% else %}
+      <h2>My Issued Books</h2>
+      <p>View all your currently issued books, due dates, and status.</p>
+    {% endif %}
+  </div>
+  {% if g.user_role == 'admin' %}
+  <div style="display: flex; gap: 0.75rem; align-items: center;">
+    <form action="{{ url_for('activity_clear') }}" method="POST" onsubmit="return confirm('Are you sure you want to clear all active issued book records? This will restore book counts to the library inventory.');" style="margin: 0;">
+      <button type="submit" class="btn btn-danger">
+        <i data-lucide="trash-2"></i> Clear All Logs
+      </button>
+    </form>
+    <a href="{{ url_for('activity_export') }}" class="btn btn-secondary">
+      <i data-lucide="download"></i> Export History
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+{% if g.user_role == 'admin' %}
+<div class="card" style="padding: 1rem;">
+  <form action="{{ url_for('activity') }}" method="GET" style="display: flex; gap: 0.75rem;">
+    <div style="flex: 1; position: relative;">
+      <i data-lucide="search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px;"></i>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search by Book ID or Student ID..." style="padding-left: 3rem;">
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if q %}
+    <a href="{{ url_for('activity') }}" class="btn btn-secondary">Clear</a>
+    {% endif %}
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Book Info</th>
+          {% if g.user_role == 'admin' %}
+          <th>Student ID</th>
+          {% endif %}
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          {% if g.user_role == 'admin' %}
+          <th style="text-align: right;">Action</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <code class="badge badge-secondary" style="min-width: 60px; text-align: center;">{{ r.BOOK_ID }}</code>
+              <div>
+                <div style="font-weight: 600;">{{ r.TITLE or 'Unknown Book' }}</div>
+                {% if r.AUTHOR %}
+                <div style="font-size: 0.8125rem; color: var(--text-muted);">by {{ r.AUTHOR }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </td>
+          {% if g.user_role == 'admin' %}
+          <td><code class="badge badge-secondary" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);">{{ r.STUDENT_ID }}</code></td>
+          {% endif %}
+          <td>{{ r.ISSUE_DATE }}</td>
+          <td>{{ r.RETURN_DATE }}</td>
+          <td>
+            {% if r.RETURN_DATE < today_str %}
+              <span class="badge badge-warning">Overdue</span>
+            {% else %}
+              <span class="badge badge-success">Active</span>
+            {% endif %}
+          </td>
+          {% if g.user_role == 'admin' %}
+          <td style="text-align: right;">
+            <form action="{{ url_for('activity_delete') }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this issue record? This will restore 1 copy of the book to inventory.');" style="margin: 0; display: inline-block;">
+              <input type="hidden" name="student_id" value="{{ r.STUDENT_ID }}">
+              <input type="hidden" name="book_id" value="{{ r.BOOK_ID }}">
+              <button type="submit" class="btn btn-danger btn-sm" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; line-height: 1; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.35rem;">
+                <i data-lucide="trash-2" style="width: 13px; height: 13px;"></i> Delete
+              </button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="{% if g.user_role == 'admin' %}6{% else %}4{% endif %}" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+            <i data-lucide="activity" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
+            <p>No activity records found.</p>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

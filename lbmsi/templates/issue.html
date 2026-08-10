@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Issue Book</h2>
+    <p>Check out a book to a registered student.</p>
+  </div>
+</div>
+
+<div class="card" style="max-width: 500px;">
+  <form method="POST">
+    <div class="form-group">
+      <label for="book_id">Book ID</label>
+      <select name="book_id" id="book_id" required autofocus>
+        <option value="" disabled selected>Select an available book...</option>
+        {% for book in available_books %}
+          <option value="{{ book.ID }}">{{ book.TITLE }} by {{ book.AUTHOR }} ({{ book.COPIES }} copies left)</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="student_id">Student ID</label>
+      <input type="text" name="student_id" id="student_id" 
+             value="{% if g.user_role == 'student' %}{{ g.student_id }}{% endif %}" 
+             {% if g.user_role == 'student' %}readonly style="opacity: 0.7; cursor: not-allowed; background: rgba(15, 23, 42, 0.9);"{% else %}placeholder="Enter Student ID"{% endif %} required>
+    </div>
+    <div style="margin-top: 2rem;">
+      <button type="submit" class="btn btn-primary" style="width: 100%;">
+        <i data-lucide="arrow-up-right"></i> Issue Book
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="max-width: 500px; background: rgba(99, 102, 241, 0.05); border: 1px dashed var(--primary);">
+  <div style="display: flex; gap: 1rem; align-items: flex-start;">
+    <i data-lucide="info" style="color: var(--primary); margin-top: 2px;"></i>
+    <div>
+      <h4 style="margin-bottom: 0.5rem; color: var(--primary);">Important Note</h4>
+      <p style="font-size: 0.875rem; color: var(--text-muted);">Books are issued for a period of 7 days. Late returns are subject to a fine of ₹{{ fine_per_day or 100 }} per day.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Dashboard</h2>
+    <p>Welcome back, Admin! Here's what's happening today.</p>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="icon"><i data-lucide="book"></i></div>
+    <div class="label">Total Books</div>
+    <div class="value">{{ stats.total_books }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="icon"><i data-lucide="users"></i></div>
+    <div class="label">Total Students</div>
+    <div class="value">{{ stats.total_students }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="icon"><i data-lucide="arrow-up-right"></i></div>
+    <div class="label">Issued Books</div>
+    <div class="value">{{ stats.issued_books }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="icon" style="background: var(--danger);"><i data-lucide="alert-circle"></i></div>
+    <div class="label">Overdue Books</div>
+    <div class="value">{{ stats.overdue_count }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="page-header" style="margin-bottom: 1.5rem;">
+    <h3>Recent Activity</h3>
+    <a href="{{ url_for('activity') }}" class="btn btn-secondary btn-small">View All</a>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Book ID</th>
+          <th>Student ID</th>
+          <th>Issue Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in recent_activity %}
+        <tr>
+          <td>{{ row.BOOK_ID }}</td>
+          <td>{{ row.STUDENT_ID }}</td>
+          <td>{{ row.ISSUE_DATE }}</td>
+          <td>
+            {% set due_date = row.RETURN_DATE %}
+            {% if due_date < today_str %}
+              <span class="badge badge-warning">Overdue</span>
+            {% else %}
+              <span class="badge badge-success">On Time</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-muted);">No recent activity</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

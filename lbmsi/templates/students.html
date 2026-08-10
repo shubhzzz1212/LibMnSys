@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Student Directory</h2>
+    <p>Manage library members and their membership details.</p>
+  </div>
+  <a href="{{ url_for('add_student') }}" class="btn btn-primary">
+    <i data-lucide="user-plus"></i> Add Student
+  </a>
+</div>
+
+<div class="card">
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Student ID</th>
+          <th>Full Name</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><code class="badge badge-secondary">{{ r.ID }}</code></td>
+          <td style="font-weight: 600;">{{ r.NAME }}</td>
+          <td style="text-align: right;">
+            <form action="{{ url_for('delete_student', id=r.ID) }}" method="POST" onsubmit="return confirm('Delete this student?')">
+              <button type="submit" class="btn btn-danger btn-small">
+                <i data-lucide="trash-2" style="width: 16px;"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+            <i data-lucide="users" style="width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.5;"></i>
+            <p>No students registered yet.</p>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

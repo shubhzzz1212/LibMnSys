@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Return Book</h2>
+    <p>Process a book return and calculate fines if applicable.</p>
+  </div>
+</div>
+
+<div class="card" style="max-width: 500px;">
+  <form method="POST">
+    <div class="form-group">
+      <label for="student_id">Student ID</label>
+      <select name="student_id" id="student_id" required autofocus>
+        <option value="" disabled selected>Select student with issued books...</option>
+        {% for s in active_students %}
+          <option value="{{ s.ID }}">{{ s.NAME }} ({{ s.ID }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="book_id">Book ID</label>
+      <select name="book_id" id="book_id" required>
+        <option value="" disabled selected>Select book to return...</option>
+        {% for b in active_books %}
+          <option value="{{ b.ID }}">{{ b.TITLE }} by {{ b.AUTHOR }} ({{ b.ID }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div style="margin-top: 2rem;">
+      <button type="submit" class="btn btn-primary" style="width: 100%;">
+        <i data-lucide="arrow-down-left"></i> Return Book
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
