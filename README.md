@@ -5,7 +5,7 @@ LibraryManagementSystem
 
 A simple and efficient **Library Management System** developed to streamline library operations such as managing books, issuing and returning books, and maintaining member records. This project provides an easy-to-use interface for librarians to organize library resources effectively.
 
-## ✨ Features
+## Features
 
 - 📖 Add, update, and delete books
 - 🔍 Search books by title or author
@@ -16,14 +16,14 @@ A simple and efficient **Library Management System** developed to streamline lib
 - 📊 Maintain library records
 - 💻 Simple and user-friendly interface
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Frontend:** HTML, CSS, JavaScript
 - **Backend:** PHP
 - **Database:** MySQL
 - **Server:** XAMPP / Apache
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 LibMnSys/
@@ -40,7 +40,7 @@ LibMnSys/
 └── ...
 ```
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 
@@ -79,7 +79,7 @@ C:\xampp\htdocs\
 http://localhost/LibMnSys
 ```
 
-## 📖 Usage
+## Usage
 
 - Login as an administrator.
 - Add books to the library.
@@ -88,7 +88,7 @@ http://localhost/LibMnSys
 - Return books after use.
 - Manage the complete library database from the dashboard.
 
-## 📸 Screenshots
+## Screenshots
 
 You can add screenshots here for:
 
@@ -99,7 +99,7 @@ You can add screenshots here for:
 - Return Book
 - Member Management
 
-## 🎯 Future Improvements
+## Future Improvements
 
 - Barcode/QR Code Support
 - Email Notifications
@@ -109,7 +109,7 @@ You can add screenshots here for:
 - Responsive Mobile Design
 - Report Generation
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome!
 
@@ -134,17 +134,12 @@ git push origin feature-name
 
 5. Open a Pull Request.
 
-## 📄 License
+## License
 
 This project is available for educational purposes.
 
-## 👨‍💻 Author
+## Author
 
-**Shubham**
+Shubham Soni
 
 GitHub: https://github.com/shubhzzz1212
-
----
-
-⭐ If you found this project useful, don't forget to **star** the repository!
-````
